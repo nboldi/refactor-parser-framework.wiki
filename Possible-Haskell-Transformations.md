@@ -2,6 +2,7 @@ Name | Description | Object | D | F | M
 --- | --- | --- | --- | --- | ---
 Rename | Renames a function, datatype, module, ... | Name | 4 | 10 | 3
 Move | Puts declaration into another module
+Swap arguments | Reorders arguments
 Float local binding | Moves the binding to an outer level
 Extract local binding | Creates a local binding for all occurrence of an expression | Expression | 3 | 6 | 2
 Extract top-level binding | Creates a top-level binding for all occurrence of an expression | Expression
