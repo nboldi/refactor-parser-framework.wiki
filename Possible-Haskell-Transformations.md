@@ -1,0 +1,32 @@
+Name | Description | Object | D | F | M
+--- | --- | --- | --- | --- | ---
+Rename | Renames a function, datatype, module, ... | Name | 4 | 10 | 3
+Move | Puts declaration into another module
+Float local binding | Moves the binding to an outer level
+Extract local binding | Creates a local binding for all occurrence of an expression | Expression | 3 | 6 | 2
+Extract top-level binding | Creates a top-level binding for all occurrence of an expression | Expression
+Introduce parameter | Adds a parameter to the method, replaces the expression with the parameter, adds the expression as a parameter to all invocation of the method | Expression | 4 | 5 | 5
+Introduce parameter object | Creates a datatype to represent all occurrence of the given parameters | Parameter patterns | 4 | 5 | 5
+Introduce type parameter | 
+Generate exports |
+Generate type signature |
+Organize imports |
+Organize extensions |
+Organize definitions |
+Qualify import |
+Extract datatype |
+Eta-conversion | 
+Inline | Performs beta-reduction
+data to newtype |
+Normal constructor to record |
+ADT to GADT |
+Lambdacase | Creates a lambda-case expression from a lambda and a case. Inserts the LambdaCase language pragma if needed. 
+Convert to do notation |
+Convert to monad operators |
+Match on | Generates each function match from a parameter
+Switch on | Creats a case expression around an expression
+Export definition |
+Propagate variable through function calls |
+Introduce monad to function calls |
+Prefix to infix |
+Introduce Reader | Introduces a reader monad to access a given parameter
