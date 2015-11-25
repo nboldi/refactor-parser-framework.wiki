@@ -31,3 +31,5 @@ Propagate variable through function calls |
 Introduce monad to function calls |
 Prefix to infix |
 Introduce Reader | Introduces a reader monad to access a given parameter
+
+Should check out hlint suggestions
