@@ -8,8 +8,7 @@ First set (9):
 ```
 f a b = (a,b)
 g = map (f 3) [1,2,3]
-``` 
-=>
+```
 ```
 f b a = (a,b)
 g = map (\x -> f x 3) [1,2,3]
