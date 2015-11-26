@@ -46,3 +46,5 @@ Lambda to function parameter | `fun a = \x -> y`  => `fun a x = y`
 Rotate operators | `((#) x)` => `(x #)`, `(flip op x)` => ``(`op` x)``
 Lambda to operator | `\x y -> x + y` => `(+)`, `\x y -> op y x` => `flip op`, `\x -> x + y` => `(+ y)`, `\x -> op x y` => ``(`op` y)``, `\x -> y + x` => `(y +)`, `\x -> (x +)` => `(+)`
 Compress lambda | `\x -> \y -> e` => `\x y -> e`
+Remove parens | `(f x) y` => `f x y`, in expressions and types
+Remove dollar | `e $ x` => `e x`
