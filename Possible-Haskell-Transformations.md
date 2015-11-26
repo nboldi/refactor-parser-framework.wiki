@@ -4,6 +4,17 @@ First set (9):
  - **Rename**: `rename :: Selector Name -> String -> Refactoring Name`. Returns the new name. *Selected*: Name. *Precheck*: the given name is not the same as the original. *Operation*: All module ASTs are traversed and the Name elements corresponding to the selected name are replaced by Names of the new expression. A new name should be generated for the definition. *Postcheck*: the new name does not cause a problem in any of the rewritten context.
  - **Move**: `move :: Selector Declaration -> ModuleName -> Refactoring ()`. *Selected*: Top-level declaration. *Precheck*: The module is not the same as the original module.*Operation*: The declaration is moved into a different module. The declaration is removed from listed imports. If an import became unnecessary it is removed. If the original import was qualified, it becames unqualified.  *Postcheck*: No circular dependency is caused by the added imports.
  - **Move argument forward/backward**: `moveArgument :: Direction -> Selector Pattern -> Refactoring ()`. *Selected*: A pattern that is an argument of a binding. The direction cannot be Forward in case of the first argument, and Backward in the case of the last argument. *Operation*: The corresponding type signature is transformed. The arguments in all matches are swapped. In each use of the binding, the arguments are swapped. If not all arguments are explicitely present, eta-conversion may be necessary. *Further enchancements*: The transformation can be performed by selecting a part of the type signature. Extend the transformation to lambda expressions.
+
+```
+f a b = (a,b)
+g = map (f 3) [1,2,3]
+``` 
+=>
+```
+f b a = (a,b)
+g = map (\x -> f x 3) [1,2,3]
+```
+
  - Float local bindings
  - Extract binding (top level)
  - Introduce parameter
