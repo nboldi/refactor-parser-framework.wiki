@@ -1,3 +1,5 @@
+Categories: Suggested / UserInitiated
+
 Name | Description | Object | D | F | M
 --- | --- | --- | --- | --- | ---
 Rename | Renames a function, datatype, module, ... | Name | 4 | 10 | 3
@@ -31,6 +33,7 @@ Propagate variable through function calls |
 Introduce monad to function calls |
 Prefix to infix |
 Introduce Reader | Introduces a reader monad to access a given parameter
+Generate Functor, Applicative instances | 
 
 From hlint:
 
@@ -46,5 +49,9 @@ Lambda to function parameter | `fun a = \x -> y`  => `fun a x = y`
 Rotate operators | `((#) x)` => `(x #)`, `(flip op x)` => ``(`op` x)``
 Lambda to operator | `\x y -> x + y` => `(+)`, `\x y -> op y x` => `flip op`, `\x -> x + y` => `(+ y)`, `\x -> op x y` => ``(`op` y)``, `\x -> y + x` => `(y +)`, `\x -> (x +)` => `(+)`
 Compress lambda | `\x -> \y -> e` => `\x y -> e`
-Remove parens | `(f x) y` => `f x y`, in expressions and types
+Remove parens | `(f x) y` => `f x y`, `(Maybe Int) -> a` => `Maybe Int -> a` in expressions and types
 Remove dollar | `e $ x` => `e x`
+Rotate parens | `(b $ c d) ++ e` => `b (c d) ++ e`
+Use fold | `f (x:xs) = negate x + f xs ; f [] = 0` => `f xs = foldr ((+) . negate) 0 xs`, `f [] y = y; f (x:xs) y = f xs $ g x y` => `f xs y = foldl (flip g) y xs`
+Use map | `f (x:xs) = x + 1 : f xs ; f [] = []` => `f xs = map (+ 1) xs
+Use foldM | `f [] a = return a ; f (x:xs) a = a + x >>= \fax -> f xs fax` => `f xs a = foldM (+) a xs`
