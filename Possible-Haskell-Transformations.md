@@ -1,5 +1,17 @@
 Categories: Suggested / UserInitiated
 
+First set (9):
+ - Rename
+ - Move
+ - Swap arguments
+ - Float local bindings
+ - Extract binding (top level)
+ - Introduce parameter
+ - Organize imports
+ - Organize extensions
+ - Generate exports
+
+
 Name | Description | Object | D | F | M
 --- | --- | --- | --- | --- | ---
 Rename | Renames a function, datatype, module, ... | Name | 4 | 10 | 3
