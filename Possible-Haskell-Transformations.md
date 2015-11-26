@@ -1,7 +1,7 @@
 Categories: Suggested / UserInitiated
 
 First set (9):
- - Rename
+ - **Rename**: `rename :: Selector Name -> String -> Refactoring Name`. Returns the new name. *Selected*: Name. All module ASTs are traversed and the Name elements corresponding to the selected name are replaced by Names of the new expression. A new name should be generated for the definition. *Postcheck*: the new name does not cause a problem in any of the rewritten context.
  - Move
  - Swap arguments
  - Float local bindings
