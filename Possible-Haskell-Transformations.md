@@ -1,8 +1,8 @@
 Categories: Suggested / UserInitiated
 
 First set (9):
- - **Rename**: `rename :: Selector Name -> String -> Refactoring Name`. Returns the new name. *Selected*: Name. All module ASTs are traversed and the Name elements corresponding to the selected name are replaced by Names of the new expression. A new name should be generated for the definition. *Postcheck*: the new name does not cause a problem in any of the rewritten context.
- - Move
+ - **Rename**: `rename :: Selector Name -> String -> Refactoring Name`. Returns the new name. *Selected*: Name. *Precheck*: the given name is not the same as the original. *Operation*: All module ASTs are traversed and the Name elements corresponding to the selected name are replaced by Names of the new expression. A new name should be generated for the definition. *Postcheck*: the new name does not cause a problem in any of the rewritten context.
+ - **Move**: `move :: Selector Declaration -> ModuleName -> Refactoring ()`. *Selected*: Top-level declaration. *Precheck*: The module is not the same as the original module.*Operation*: The declaration is moved into a different module. The declaration is removed from listed imports. If an import became unnecessary it is removed. If the original import was qualified, it becames unqualified.  *Postcheck*: No circular dependency is caused by the added imports.
  - Swap arguments
  - Float local bindings
  - Extract binding (top level)
