@@ -39,6 +39,8 @@ From hlint:
 
 Name | Description | Object | D | F | M
 --- | --- | --- | --- | --- | ---
+Name suggestion | suggest the use of camel case
+If to guard | `yes x y = if a then b else if c then d else e` => `yes x y ; | a = b ; | c = d ; | otherwise = e`
 To list expression | `1:2:[]` => `[1,2]` | an expression
 To string literal | `['a','b','c']` => `"abc"` | a list expression of char literals
 To list pattern | `f (1:2:[]) = 1` => `f [1,2]) = 1`
@@ -55,3 +57,4 @@ Rotate parens | `(b $ c d) ++ e` => `b (c d) ++ e`
 Use fold | `f (x:xs) = negate x + f xs ; f [] = 0` => `f xs = foldr ((+) . negate) 0 xs`, `f [] y = y; f (x:xs) y = f xs $ g x y` => `f xs y = foldl (flip g) y xs`
 Use map | `f (x:xs) = x + 1 : f xs ; f [] = []` => `f xs = map (+ 1) xs
 Use foldM | `f [] a = return a ; f (x:xs) a = a + x >>= \fax -> f xs fax` => `f xs a = foldM (+) a xs`
+Remove return | `do mapM print a; return b` => `mapM_ print a`, `yes = do x <- return y; foo x` => `do let x = y; foo x`
