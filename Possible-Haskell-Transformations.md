@@ -14,11 +14,12 @@ f b a = (a,b)
 g = map (\x -> f x 3) [1,2,3]
 ```
 
- - Float local bindings
+ - **Float local bindings**: `floatBinding :: Selector Binding -> Refactoring ()`. *Selection*: A local binding in a where case. *Operation*: If the binding that is the container of the selected binding is a local binding than the selected binding will be moved into its container as a local binding. Otherwise it will become a top-level binding. *Postcheck*: No name collosion arise in the scope where the binding is moved to.
  - Extract binding (top level)
  - Introduce parameter
  - Organize imports
  - Organize extensions
+ - Generate type signature
  - Generate exports
 
 
