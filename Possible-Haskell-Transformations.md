@@ -26,11 +26,11 @@ f a = let b = a + 1
           sqrPlus b = a * a + b * b in sqrPlus b
 ```
 
- - **Introduce parameter**
+ - **Introduce parameter**:
  - **Organize imports**: `organizeImports :: Refactoring ()`. *Operation*: Orders imports in import blocks (imports in subsequent lines) alphabetically. Empties all import that is not used, removes all unused names from import specifiers. Removes identical or otherwise redundant imports. *Further enchancements*: Use heuristics to proove that removing imports does not change the set of available and exported type class instances. *Used semantic queries*: get unique name of occurrence, get all occurrences of unique name.
- - **Organize extensions**
- - **Generate type signature**
- - **Generate exports**
+ - **Organize extensions**: `organizeImports :: Refactoring ()`. *Operation*: Removes all unused language extensions and orders them alphabetically. *Used semantic queries*: none. *Note*: need to write a check for usage of each language extension.
+ - **Generate type signature**: `generateTypeSignature :: Selector (AnnList Declaration :> Declaration) -> Refactoring (TypeSignature)`. *Operation*: Generates the (most general) type signature for a given binding. The type signature is generated above the binding. *Used semantic queries*: get type of binding.
+ - **Generate exports**: `generateExports :: Refactoring (AnnList ExportDecl)`. Generates an export section with an export for each declaration in the module in order. If the export section is present it is removed and re-generated. All constructors of the types are exported. *Used semantic queries*: none.
 
 
 Name | Description | Object | D | F | M
