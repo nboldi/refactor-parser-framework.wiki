@@ -26,11 +26,11 @@ f a = let b = a + 1
           sqrPlus b = a * a + b * b in sqrPlus b
 ```
 
- - Introduce parameter
- - Organize imports
- - Organize extensions
- - Generate type signature
- - Generate exports
+ - **Introduce parameter**
+ - **Organize imports**: `organizeImports :: Refactoring ()`. *Operation*: Orders imports in import blocks (imports in subsequent lines) alphabetically. Empties all import that is not used, removes all unused names from import specifiers. Removes identical or otherwise redundant imports. *Further enchancements*: Use heuristics to proove that removing imports does not change the set of available and exported type class instances. *Used semantic queries*: get unique name of occurrence, get all occurrences of unique name.
+ - **Organize extensions**
+ - **Generate type signature**
+ - **Generate exports**
 
 
 Name | Description | Object | D | F | M
