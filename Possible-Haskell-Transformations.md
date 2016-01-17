@@ -15,15 +15,15 @@ g = map (\x -> f x 3) [1,2,3]
 ```
 
  - **Float local bindings**: `floatBinding :: Selector Binding -> Refactoring ()`. *Selection*: A local binding in a where case. *Operation*: If the binding that is the container of the selected binding is a local binding than the selected binding will be moved into its container as a local binding. Otherwise it will become a top-level binding. *Postcheck*: No name collosion arise in the scope where the binding is moved to. *Used semantic queries*: get unique name of occurrence, get all names in scope. 
- - **Extract binding**: `extractBinding :: Selector Expression -> String -> Refactoring Binding`. *Selection*: An expression that is not a simple identifier. *Operation*: Creates a function thats body is the selected expression. All local definitions used in the expression will become parameters of the function. Replaces the selected expression with an invocation of the created function, giving all the required arguments. *Postcheck*: The introduced binding does not cause a top-level name collosion. *Further enchancements*: Replace all subexpressions that is identical except the parameters.
+ - **Extract binding**: `extractBinding :: Selector Expression -> String -> Refactoring Binding`. *Selection*: An expression that is not a simple identifier. *Operation*: Creates a local function thats body is the selected expression. All local definitions used in the expression will become parameters of the function. Replaces the selected expression with an invocation of the created function, giving all the required arguments. *Postcheck*: The introduced binding does not cause a top-level name collosion. *Further enchancements*: Replace all subexpressions that is identical except the parameters.
 
 ```
 f a = let b = a + 1 in a * a + b * b
 ```
 Extract `a * a + b * b` as `sqrPlus`
 ```
-f a = let b = a + 1 in sqrPlus a b
-sqrPlus a b = a * a + b * b
+f a = let b = a + 1 
+          sqrPlus a b = a * a + b * b in sqrPlus a b
 ```
 
  - Introduce parameter
